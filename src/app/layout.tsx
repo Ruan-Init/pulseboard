@@ -24,6 +24,27 @@ export const metadata: Metadata = {
   title: "Pulseboard — SaaS Analytics Dashboard",
   description:
     "Pulseboard is a demo SaaS analytics dashboard with KPIs, revenue charts and customer data.",
+  openGraph: {
+    title: "Pulseboard — SaaS Analytics Dashboard",
+    description:
+      "A demo SaaS analytics dashboard built with Next.js 16, TypeScript and Tailwind CSS.",
+    type: "website",
+    images: [
+      {
+        url: "https://pulseboard-ashy-tau.vercel.app/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Pulseboard — SaaS Analytics Dashboard",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Pulseboard — SaaS Analytics Dashboard",
+    description:
+      "A demo SaaS analytics dashboard built with Next.js 16, TypeScript and Tailwind CSS.",
+    images: ["https://pulseboard-ashy-tau.vercel.app/og-image.png"],
+  },
 };
 
 export default function RootLayout({
