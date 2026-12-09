@@ -7,10 +7,18 @@ const PAGE_SIZE = 8;
 
 const statusStyles: Record<Customer["status"], string> = {
   Active:
-    "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300",
+    "bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-400/20",
   Trial:
-    "bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300",
-  Churned: "bg-red-100 text-red-700 dark:bg-red-900/50 dark:text-red-300",
+    "bg-amber-50 text-amber-700 ring-amber-600/20 dark:bg-amber-500/10 dark:text-amber-300 dark:ring-amber-400/20",
+  Churned:
+    "bg-rose-50 text-rose-700 ring-rose-600/20 dark:bg-rose-500/10 dark:text-rose-300 dark:ring-rose-400/20",
+};
+
+const planStyles: Record<Customer["plan"], string> = {
+  Enterprise:
+    "bg-brand-50 text-brand-700 ring-brand-600/20 dark:bg-brand-500/10 dark:text-brand-300 dark:ring-brand-400/25",
+  Pro: "bg-surface-muted text-muted ring-border-strong dark:ring-border",
+  Free: "bg-surface-muted text-muted ring-border-strong dark:ring-border",
 };
 
 export default function CustomersTable({
@@ -49,12 +57,14 @@ export default function CustomersTable({
   }
 
   const inputClass =
-    "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100";
+    "rounded-xl border border-border bg-surface px-3 py-2 text-sm text-foreground shadow-sm transition placeholder:text-faint hover:border-border-strong focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none dark:shadow-none";
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-      <h2 className="text-base font-semibold">Customers</h2>
-      <p className="mb-4 text-sm text-slate-500 dark:text-slate-400">
+    <section className="rounded-2xl border border-border bg-surface p-5 shadow-card sm:p-6">
+      <h2 className="font-display text-base font-bold tracking-tight">
+        Customers
+      </h2>
+      <p className="mb-4 text-sm text-muted">
         Search, filter and page through the customer list.
       </p>
 
@@ -105,47 +115,53 @@ export default function CustomersTable({
       <div className="overflow-x-auto">
         <table className="w-full min-w-[640px] text-left text-sm">
           <thead>
-            <tr className="border-b border-slate-200 text-slate-500 dark:border-slate-800 dark:text-slate-400">
-              <th className="py-2 pr-4 font-medium">Customer</th>
-              <th className="py-2 pr-4 font-medium">Company</th>
-              <th className="py-2 pr-4 font-medium">Plan</th>
-              <th className="py-2 pr-4 font-medium">Status</th>
-              <th className="py-2 pr-4 text-right font-medium">MRR</th>
-              <th className="py-2 text-right font-medium">Joined</th>
+            <tr className="border-b border-border text-xs font-semibold tracking-wider text-faint uppercase">
+              <th className="py-2.5 pr-4">Customer</th>
+              <th className="py-2.5 pr-4">Company</th>
+              <th className="py-2.5 pr-4">Plan</th>
+              <th className="py-2.5 pr-4">Status</th>
+              <th className="py-2.5 pr-4 text-right">MRR</th>
+              <th className="py-2.5 text-right">Joined</th>
             </tr>
           </thead>
           <tbody>
             {pageRows.map((c) => (
               <tr
                 key={c.id}
-                className="border-b border-slate-100 last:border-0 dark:border-slate-800"
+                className="border-b border-border/60 transition last:border-0 hover:bg-surface-muted/70 dark:hover:bg-surface-muted/40"
               >
                 <td className="py-3 pr-4">
-                  <div className="font-medium">{c.name}</div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400">
-                    {c.email}
-                  </div>
+                  <div className="font-semibold">{c.name}</div>
+                  <div className="text-xs text-muted">{c.email}</div>
                 </td>
                 <td className="py-3 pr-4">{c.company}</td>
-                <td className="py-3 pr-4">{c.plan}</td>
                 <td className="py-3 pr-4">
                   <span
-                    className={`rounded-full px-2 py-0.5 text-xs font-semibold ${statusStyles[c.status]}`}
+                    className={`rounded-full px-2 py-0.5 text-xs font-semibold ring-1 ring-inset ${planStyles[c.plan]}`}
+                  >
+                    {c.plan}
+                  </span>
+                </td>
+                <td className="py-3 pr-4">
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-xs font-semibold ring-1 ring-inset ${statusStyles[c.status]}`}
                   >
                     {c.status}
                   </span>
                 </td>
-                <td className="py-3 pr-4 text-right">
+                <td className="py-3 pr-4 text-right font-medium tabular-nums">
                   {c.mrr > 0 ? `$${c.mrr.toLocaleString()}` : "—"}
                 </td>
-                <td className="py-3 text-right">{c.joined}</td>
+                <td className="py-3 text-right text-muted tabular-nums">
+                  {c.joined}
+                </td>
               </tr>
             ))}
             {pageRows.length === 0 && (
               <tr>
                 <td
                   colSpan={6}
-                  className="py-8 text-center text-slate-500 dark:text-slate-400"
+                  className="py-10 text-center text-muted"
                 >
                   No customers match your search.
                 </td>
@@ -155,8 +171,8 @@ export default function CustomersTable({
         </table>
       </div>
 
-      <div className="mt-4 flex items-center justify-between text-sm">
-        <span className="text-slate-500 dark:text-slate-400">
+      <div className="mt-4 flex items-center justify-between gap-3 text-sm">
+        <span className="text-muted">
           Showing {pageRows.length} of {filtered.length} customers — page{" "}
           {currentPage} of {totalPages}
         </span>
@@ -165,7 +181,7 @@ export default function CustomersTable({
             type="button"
             disabled={currentPage <= 1}
             onClick={() => setPage((p) => Math.max(1, p - 1))}
-            className="rounded-lg border border-slate-300 px-3 py-1.5 disabled:opacity-40 dark:border-slate-700"
+            className="rounded-lg border border-border bg-surface px-3 py-1.5 font-medium shadow-sm transition hover:border-brand hover:text-brand disabled:opacity-40 disabled:hover:border-border disabled:hover:text-foreground dark:shadow-none"
           >
             Previous
           </button>
@@ -173,7 +189,7 @@ export default function CustomersTable({
             type="button"
             disabled={currentPage >= totalPages}
             onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            className="rounded-lg border border-slate-300 px-3 py-1.5 disabled:opacity-40 dark:border-slate-700"
+            className="rounded-lg border border-border bg-surface px-3 py-1.5 font-medium shadow-sm transition hover:border-brand hover:text-brand disabled:opacity-40 disabled:hover:border-border disabled:hover:text-foreground dark:shadow-none"
           >
             Next
           </button>

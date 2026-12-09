@@ -13,7 +13,7 @@ import CustomersTable from "@/components/CustomersTable";
 function Skeleton({ className }: { className: string }) {
   return (
     <div
-      className={`animate-pulse rounded-xl bg-slate-200 dark:bg-slate-800 ${className}`}
+      className={`animate-pulse rounded-2xl bg-surface-muted ${className}`}
       aria-hidden
     />
   );
@@ -63,13 +63,13 @@ export default function Dashboard() {
 
   if (error) {
     return (
-      <div className="rounded-xl border border-red-200 bg-red-50 p-6 text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300">
-        <p className="font-semibold">Could not load the dashboard.</p>
+      <div className="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-rose-700 shadow-card dark:border-rose-900/60 dark:bg-rose-950/60 dark:text-rose-300">
+        <p className="font-display font-semibold">Could not load the dashboard.</p>
         <p className="mt-1 text-sm">{error}</p>
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="mt-4 rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white"
+          className="mt-4 rounded-xl bg-gradient-to-r from-rose-600 to-rose-500 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-rose-600/25 transition hover:brightness-110"
         >
           Retry
         </button>
@@ -82,8 +82,10 @@ export default function Dashboard() {
   return (
     <div>
       <div className="mb-6">
-        <h1 className="text-2xl font-bold tracking-tight">Overview</h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400">
+        <h1 className="font-display text-3xl font-bold tracking-tight">
+          Overview
+        </h1>
+        <p className="mt-1 text-sm text-muted">
           Last 12 months · Updated just now · Demo data for illustration only
         </p>
       </div>

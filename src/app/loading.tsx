@@ -5,15 +5,15 @@ export default function Loading() {
         {[0, 1, 2, 3].map((i) => (
           <div
             key={i}
-            className="h-36 animate-pulse rounded-xl bg-slate-200 dark:bg-slate-800"
+            className="h-36 animate-pulse rounded-2xl bg-surface-muted"
           />
         ))}
       </div>
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
-        <div className="h-80 animate-pulse rounded-xl bg-slate-200 dark:bg-slate-800" />
-        <div className="h-80 animate-pulse rounded-xl bg-slate-200 dark:bg-slate-800" />
+        <div className="h-80 animate-pulse rounded-2xl bg-surface-muted" />
+        <div className="h-80 animate-pulse rounded-2xl bg-surface-muted" />
       </div>
-      <div className="mt-4 h-96 animate-pulse rounded-xl bg-slate-200 dark:bg-slate-800" />
+      <div className="mt-4 h-96 animate-pulse rounded-2xl bg-surface-muted" />
     </div>
   );
 }
