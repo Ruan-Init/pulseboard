@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Inter, Sora } from "next/font/google";
+import { Archivo, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import ThemeToggle from "@/components/ThemeToggle";
 
-const sora = Sora({
-  variable: "--font-sora",
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["600", "700", "800", "900"],
 });
 
 const inter = Inter({
@@ -34,7 +34,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sora.variable} ${inter.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${archivo.variable} ${inter.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
@@ -46,17 +46,21 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full bg-background font-sans text-foreground">
-        <header className="sticky top-0 z-10 border-b border-border bg-surface/85 shadow-[0_1px_0_0_rgb(109_40_217/0.06)] backdrop-blur-md dark:shadow-none">
+        <div
+          aria-hidden
+          className="h-1 bg-gradient-to-r from-brand-700 via-brand-500 to-brand-400"
+        />
+        <header className="sticky top-0 z-10 border-b border-border bg-surface/90 backdrop-blur-md">
           <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
             <div className="flex items-center gap-2.5">
               <span
                 aria-hidden
-                className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 via-brand-600 to-indigo-600 font-display text-base font-bold text-white shadow-md shadow-brand-600/30"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-brand font-display text-base font-black text-white shadow-lg shadow-brand-600/30"
               >
                 P
               </span>
-              <span className="font-display text-lg font-bold tracking-tight">
-                Pulseboard
+              <span className="font-display text-lg font-extrabold tracking-tight">
+                Pulseboard<span className="text-brand">.</span>
               </span>
               <span className="hidden rounded-full border border-brand-200 bg-brand-50 px-2.5 py-0.5 text-xs font-semibold text-brand-700 sm:inline dark:border-brand-500/30 dark:bg-brand-500/10 dark:text-brand-300">
                 Demo data

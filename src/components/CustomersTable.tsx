@@ -60,11 +60,14 @@ export default function CustomersTable({
     "rounded-xl border border-border bg-surface px-3 py-2 text-sm text-foreground shadow-sm transition placeholder:text-faint hover:border-border-strong focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none dark:shadow-none";
 
   return (
-    <section className="rounded-2xl border border-border bg-surface p-5 shadow-card sm:p-6">
-      <h2 className="font-display text-base font-bold tracking-tight">
-        Customers
-      </h2>
-      <p className="mb-4 text-sm text-muted">
+    <section className="rounded-xl border border-border bg-surface p-5 shadow-card sm:p-6">
+      <div className="mb-4 flex items-center gap-2">
+        <span aria-hidden className="h-2.5 w-2.5 rounded-[3px] bg-brand" />
+        <h2 className="font-display text-base font-extrabold tracking-tight">
+          Customers
+        </h2>
+      </div>
+      <p className="-mt-2 mb-4 text-sm text-muted">
         Search, filter and page through the customer list.
       </p>
 

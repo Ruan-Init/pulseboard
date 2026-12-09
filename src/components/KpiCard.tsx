@@ -20,7 +20,9 @@ function Sparkline({
     .join(" ");
   const areaPoints = `0,32 ${points} 100,32`;
   const gradientId = `spark-${id}`;
-  const stroke = positive ? "#7c3aed" : "#f43f5e";
+  /* Up-trend reads in brand red; a down-trend reads in muted grey — the
+     ▲/▼ badge next to the number keeps the good/bad semantics. */
+  const stroke = positive ? "#e11d2e" : "#a1a1aa";
   return (
     <svg
       viewBox="0 0 100 32"
@@ -51,15 +53,15 @@ export default function KpiCard({ kpi }: { kpi: Kpi }) {
   // For churn, a decrease is good; for everything else, an increase is good.
   const good = kpi.id === "churn" ? kpi.change < 0 : kpi.change > 0;
   return (
-    <div className="group relative overflow-hidden rounded-2xl border border-border bg-surface p-5 shadow-card transition duration-200 hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-lg hover:shadow-brand-600/10 dark:hover:border-brand-500/50">
+    <div className="group relative overflow-hidden rounded-xl border border-border bg-surface p-5 shadow-card transition duration-200 hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-lg hover:shadow-brand-600/10 dark:hover:border-brand-500/50">
       <span
         aria-hidden
-        className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-500 via-indigo-500 to-sky-400"
+        className="absolute inset-y-0 left-0 w-1 bg-brand"
       />
       <p className="text-xs font-semibold tracking-wider text-muted uppercase">
         {kpi.label}
       </p>
-      <p className="mt-2 font-display text-[1.75rem] leading-none font-bold tracking-tight">
+      <p className="mt-2 font-display text-[1.75rem] leading-none font-extrabold tracking-tight tabular-nums">
         {kpi.value}
       </p>
       <div className="mt-3 flex items-end justify-between gap-2">

@@ -3,58 +3,58 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* Pulseboard identity: deep violet-tinted ink on a soft lavender-grey
-     canvas, with a violet -> indigo accent. */
-  --background: #f4f5fb;
-  --foreground: #191430;
+  /* Pulseboard identity: warm paper canvas with a Flamengo red accent.
+     Dark-first: the dark theme is the primary look. */
+  --background: #f6f5f4;
+  --foreground: #171517;
   --surface: #ffffff;
-  --surface-muted: #eef0f9;
-  --border: #e3e5f1;
-  --border-strong: #d2d5e8;
-  --muted: #5d5a76;
-  --faint: #8a88a3;
-  --brand: #6d28d9;
-  --brand-strong: #5b21b6;
-  --glow-1: rgb(124 58 237 / 0.13);
-  --glow-2: rgb(79 70 229 / 0.09);
+  --surface-muted: #efedec;
+  --border: #e4e1e0;
+  --border-strong: #d2cecd;
+  --muted: #5f5b5c;
+  --faint: #8a8586;
+  --brand: #c8102e;
+  --brand-strong: #9c0b22;
+  --glow-1: rgb(200 16 46 / 0.08);
+  --glow-2: rgb(200 16 46 / 0.05);
   --tooltip-bg: #ffffff;
-  --tooltip-border: #e3e5f1;
+  --tooltip-border: #e4e1e0;
   --shadow-card:
-    0 1px 2px rgb(25 20 48 / 0.05), 0 10px 28px -14px rgb(109 40 217 / 0.22);
+    0 1px 2px rgb(23 21 23 / 0.06), 0 10px 28px -14px rgb(200 16 46 / 0.22);
 }
 
 .dark {
-  --background: #0a0918;
-  --foreground: #f2f1fa;
-  --surface: #14122b;
-  --surface-muted: #1b1838;
-  --border: #26234a;
-  --border-strong: #38345e;
-  --muted: #a8a5c6;
-  --faint: #6f6c92;
-  --brand: #a78bfa;
-  --brand-strong: #c4b5fd;
-  --glow-1: rgb(124 58 237 / 0.26);
-  --glow-2: rgb(79 70 229 / 0.18);
-  --tooltip-bg: #1b1838;
-  --tooltip-border: #38345e;
+  --background: #0b0b0d;
+  --foreground: #f5f4f2;
+  --surface: #151517;
+  --surface-muted: #1f1f22;
+  --border: #27272b;
+  --border-strong: #36363c;
+  --muted: #a8a6a9;
+  --faint: #6f6d71;
+  --brand: #f43f4e;
+  --brand-strong: #ff6b74;
+  --glow-1: rgb(244 63 78 / 0.2);
+  --glow-2: rgb(244 63 78 / 0.1);
+  --tooltip-bg: #1f1f22;
+  --tooltip-border: #36363c;
   --shadow-card:
-    0 1px 2px rgb(0 0 0 / 0.45), 0 14px 34px -14px rgb(0 0 0 / 0.65);
+    0 1px 2px rgb(0 0 0 / 0.5), 0 14px 34px -14px rgb(0 0 0 / 0.7);
 }
 
 @theme {
-  /* Violet-led brand scale (indigo/violet accent). */
-  --color-brand-50: #f5f3ff;
-  --color-brand-100: #ede9fe;
-  --color-brand-200: #ddd6fe;
-  --color-brand-300: #c4b5fd;
-  --color-brand-400: #a78bfa;
-  --color-brand-500: #8b5cf6;
-  --color-brand-600: #7c3aed;
-  --color-brand-700: #6d28d9;
-  --color-brand-800: #5b21b6;
-  --color-brand-900: #4c1d95;
-  --color-brand-950: #2e1065;
+  /* Red-led brand scale (Flamengo red). */
+  --color-brand-50: #fef2f2;
+  --color-brand-100: #fee2e2;
+  --color-brand-200: #fecaca;
+  --color-brand-300: #fca5a5;
+  --color-brand-400: #f87171;
+  --color-brand-500: #e11d2e;
+  --color-brand-600: #c8102e;
+  --color-brand-700: #a50e26;
+  --color-brand-800: #7f0d1f;
+  --color-brand-900: #5c0a18;
+  --color-brand-950: #3d0710;
 }
 
 @theme inline {
@@ -70,7 +70,7 @@
   --color-brand-strong: var(--brand-strong);
   --shadow-card: var(--shadow-card);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-sora), var(--font-inter), ui-sans-serif,
+  --font-display: var(--font-archivo), var(--font-inter), ui-sans-serif,
     system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
@@ -86,13 +86,13 @@ body {
 }
 
 ::selection {
-  background: #ddd6fe;
-  color: #4c1d95;
+  background: #e11d2e;
+  color: #ffffff;
 }
 
 .dark ::selection {
-  background: #5b21b6;
-  color: #f5f3ff;
+  background: #f43f4e;
+  color: #ffffff;
 }
 
 :focus-visible {

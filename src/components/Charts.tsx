@@ -17,10 +17,11 @@ import {
 } from "recharts";
 import type { ChannelSlice, RevenuePoint } from "@/lib/data";
 
-/* Violet-led palette, harmonized with the brand scale. */
-const PIE_COLORS = ["#7c3aed", "#4f46e5", "#0ea5e9", "#10b981", "#f59e0b"];
-const EXPENSES_STROKE = "#f59e0b";
-const AXIS_TICK = "#8a88a3";
+/* Red-led palette, harmonized with the brand scale: revenue in red,
+   secondary series in warm neutrals, expenses in grey. */
+const PIE_COLORS = ["#e11d2e", "#fb7185", "#f59e0b", "#a8a29e", "#57534e"];
+const EXPENSES_STROKE = "#a1a1aa";
+const AXIS_TICK = "#8a8783";
 
 function Card({
   title,
@@ -32,11 +33,14 @@ function Card({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-2xl border border-border bg-surface p-5 shadow-card sm:p-6">
-      <h2 className="font-display text-base font-bold tracking-tight">
-        {title}
-      </h2>
-      <p className="mb-4 text-sm text-muted">{subtitle}</p>
+    <section className="rounded-xl border border-border bg-surface p-5 shadow-card sm:p-6">
+      <div className="mb-4 flex items-center gap-2">
+        <span aria-hidden className="h-2.5 w-2.5 rounded-[3px] bg-brand" />
+        <h2 className="font-display text-base font-extrabold tracking-tight">
+          {title}
+        </h2>
+      </div>
+      <p className="-mt-2 mb-4 text-sm text-muted">{subtitle}</p>
       {children}
     </section>
   );
@@ -47,7 +51,7 @@ const tooltipStyle = {
   border: "1px solid var(--tooltip-border)",
   borderRadius: "0.75rem",
   boxShadow:
-    "0 10px 28px -14px rgb(109 40 217 / 0.25), 0 1px 2px rgb(25 20 48 / 0.06)",
+    "0 10px 28px -14px rgb(200 16 46 / 0.28), 0 1px 2px rgb(23 21 23 / 0.08)",
   color: "var(--foreground)",
   fontSize: "0.875rem",
   padding: "0.5rem 0.75rem",
@@ -70,8 +74,8 @@ export function RevenueLineChart({ data }: { data: RevenuePoint[] }) {
                 x2="1"
                 y2="0"
               >
-                <stop offset="0%" stopColor="#8b5cf6" />
-                <stop offset="100%" stopColor="#4f46e5" />
+                <stop offset="0%" stopColor="#f43f4e" />
+                <stop offset="100%" stopColor="#7f0d1f" />
               </linearGradient>
             </defs>
             <CartesianGrid
@@ -127,8 +131,8 @@ export function RevenueBarChart({ data }: { data: RevenuePoint[] }) {
           >
             <defs>
               <linearGradient id="revenueBar" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#8b5cf6" />
-                <stop offset="100%" stopColor="#4f46e5" />
+                <stop offset="0%" stopColor="#e11d2e" />
+                <stop offset="100%" stopColor="#7f0d1f" />
               </linearGradient>
             </defs>
             <CartesianGrid

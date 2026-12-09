@@ -69,7 +69,7 @@ export default function Dashboard() {
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="mt-4 rounded-xl bg-gradient-to-r from-rose-600 to-rose-500 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-rose-600/25 transition hover:brightness-110"
+          className="mt-4 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white shadow-md shadow-brand-600/25 transition hover:bg-brand-strong"
         >
           Retry
         </button>
@@ -82,7 +82,11 @@ export default function Dashboard() {
   return (
     <div>
       <div className="mb-6">
-        <h1 className="font-display text-3xl font-bold tracking-tight">
+        <span
+          aria-hidden
+          className="mb-3 block h-1 w-10 rounded-full bg-brand"
+        />
+        <h1 className="font-display text-3xl font-extrabold tracking-tight">
           Overview
         </h1>
         <p className="mt-1 text-sm text-muted">
